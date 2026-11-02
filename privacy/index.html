@@ -17,56 +17,82 @@
     </header>
 
     <article class="policy">
-      <p class="eyebrow">Legal</p>
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: September 3, 2026</p>
 
-      <p>This Privacy Policy explains how EmberRun handles information when you use the app.</p>
+      <p class="updated">Last updated: November 1, 2026</p>
+
+      <p>This policy describes EmberRun 1.1 for iPhone and iPad.</p>
 
       <h2>Overview</h2>
-      <p>EmberRun is designed to keep your training data under your control. The app does not require an account, does not sell your personal information, and only sends data off your device when you explicitly use a network-backed feature such as downloading the on-device AI model from a third-party server, or when you choose Apple platform integrations that involve Apple services.</p>
 
-      <h2>Data We Process</h2>
+      <p>EmberRun requires no EmberRun account and has no advertising or tracking SDKs. We do not sell your personal information or operate an EmberRun server for your plans or health records. Generation runs on your device. Some information leaves your device through automatic private iCloud sync, optional model downloads, Apple workout exports, or sharing you initiate, as explained below.</p>
+
+      <h2>Profile and Local Data</h2>
+
+      <p>Your profile stores your first name, birth date, sex, height, and weight on your device. Your name personalizes the interface; age, sex, body measurements, athlete level, and fitness measurements support profile displays, training estimates, and guidance. You may enter profile values yourself or, with permission, import available birth date, biological sex, height, and weight from Apple Health. The app also stores profile update/check dates, maximum aerobic speed (MAS), heart-rate settings, and cached fitness measurements locally.</p>
+
+      <p>These profile fields and measurement records are not included in EmberRun&#x27;s iCloud sync. Information you put in plan titles, descriptions, or workout instructions becomes part of the synced plan content. Local app data may be included in system device backups according to your Apple settings; local storage does not mean exclusion from backups. Downloaded AI model files are excluded from backup.</p>
+
+      <h2>Apple Health and Workout Export</h2>
+
+      <p>With your authorization, EmberRun reads running workouts and routes, walking/running distance, active energy, heart rate, resting heart rate, VO₂ max, running power, step count, stride length, vertical oscillation, ground contact time, and the profile fields listed above. It uses these for workout displays, splits, insights, training estimates, and matching recordings to planned sessions. Cached recordings, routes, metrics, fitness measurements, and generated workout analysis are not uploaded by EmberRun&#x27;s iCloud sync. Linked Health workout identifiers are an exception described below.</p>
+
+      <p>EmberRun does not write completed workout history or health measurements into Apple Health. When you choose to save or schedule a planned workout with Apple Fitness through WorkoutKit, the app requests permission and passes the workout structure to Apple&#x27;s workout services. Scheduling for Apple Watch uses a compatible iPhone. Apple&#x27;s own Health and other system sync are governed by your Apple settings and Apple&#x27;s policies.</p>
+
+      <h2>Automatic Private iCloud Sync</h2>
+
+      <p>When iCloud is available, EmberRun automatically syncs through your private iCloud account on launch/foreground, after relevant edits, and periodically while active. There is no in-app sync toggle. You can manage EmberRun&#x27;s iCloud access in your device&#x27;s Apple Account/iCloud settings. Disabling access or signing out does not delete existing cloud records. After an account change, plan sync pauses until you choose to use the current account; pending reset deletion remains associated with its original account.</p>
+
+      <p>The app syncs these records:</p>
+
       <ul>
-        <li><strong>App preferences</strong> such as theme and distance unit.</li>
-        <li><strong>Running plans and workout details</strong> you create or save in the app.</li>
-        <li><strong>AI plan request details</strong> such as start date, end date, target distance, target time, selected training days, and selected AI model. These details are processed entirely on-device.</li>
-        <li><strong>AI model downloads</strong> — when you choose to download the on-device AI model, the download connects to Hugging Face, Inc. servers (huggingface.co). No personal or workout data is transmitted during this download; only the model file itself is transferred.</li>
-        <li><strong>Apple Health data</strong> — when you connect Apple Health, EmberRun reads your completed running workouts, workout routes, running distance, active energy, heart rate, VO₂ max, running power, step count, running stride length, vertical oscillation, ground contact time, and resting heart rate. This data stays on your device and is used only to display workout insights, update pacing guidance, and link completed runs to your training plan.</li>
-        <li><strong>Workout export content</strong> — when you choose to save or schedule a planned workout to Apple workout services via WorkoutKit, EmberRun sends the workout structure needed to create that exported workout.</li>
-        <li><strong>Clipboard content</strong> only when you choose the copy action on a workout detail.</li>
-      </ul>
+<li><strong>Active running plans:</strong> plan identifiers, titles/descriptions, creation/update dates, start/end dates, target distance/time, and weekly scheduled workouts, including session identifiers, names, dates, planned/skipped status, types, effort, instructions, warmups, blocks, recoveries, cooldowns, and training pace/duration/distance targets.</li>
+<li><strong>Custom plans:</strong> identifiers, titles/descriptions, start dates, draft/state, goals, weeks, workouts, weekly focuses, training phases, and creation/update dates.</li>
+<li><strong>Reusable workout library:</strong> saved workout definitions and identifiers, creation/update dates, and last-used dates.</li>
+<li><strong>Archived plan summaries:</strong> original/archived plan identifiers, titles/descriptions, dates, target distance/time, planned workout/week totals, archive dates, and linked Health workout identifiers keyed by planned-session identifier.</li>
+<li><strong>Linked recordings:</strong> the selected Apple Health workout UUID within a dated planned session, or its archive reference. This reveals the association with a completed workout; it is not anonymous. Completion is derived from these identifiers. A separate completion Boolean or archived completed-workout count is not uploaded. Legacy archive counts stay local.</li>
+<li><strong>Sync controls:</strong> record keys, revisions, device role (iPhone/iPad), reset epochs, and deletion markers needed for reconciliation. Theme and unit preferences sync separately through Apple&#x27;s iCloud key-value storage, with update/reset timestamps.</li>
+</ul>
 
-      <h2>How We Use Data</h2>
-      <p>We use your data only to operate app features: showing and saving your running plans on device, generating an AI-based plan at your request (entirely on-device), reading Apple Health data when you authorize it, exporting workouts to Apple services when you ask us to, downloading the AI model from Hugging Face when you initiate it, and applying your app preferences. We do not use your data for advertising, profiling, or sale to data brokers.</p>
+      <p>The app does not sync the entire completed-workout store, local matching metadata, route/heart-rate samples, workout analysis, profile records, MAS/fitness measurement history, AI enablement/consent settings, download records, or model files through this mechanism. A generated plan you save syncs as plan content. Historical cloud payloads are normalized during successful sync by updated clients; this is not an assurance that every older device or cloud copy has already been updated.</p>
 
-      <h2>On-Device Storage</h2>
-      <p>Saved running plans and app preferences are stored on your device. They remain there until you delete them, remove the app, or clear the related system data. If you choose to quit an ongoing plan inside EmberRun, the plan data stored by the app is removed from the app's local storage.</p>
+      <h2>On-Device Intelligence</h2>
 
-      <h2>AI Plan Generation</h2>
-      <p>When you tap Build in the AI plan feature, EmberRun generates your training plan entirely on-device using a local Gemma model. No plan data is sent to any external server for plan generation.</p>
+      <p>Ember Intelligence generates plans and workout insights using Apple&#x27;s on-device foundation model when ready and supported for your device/language, or a downloaded local Gemma model when Apple&#x27;s model is unavailable. Plan requests include training dates, days, goals, athlete level, and pace guidance; workout insights use relevant workout data. These inputs and generation remain on device. EmberRun does not send prompts to a remote inference service or use Apple&#x27;s Private Cloud Compute for these features.</p>
 
-      <h2>AI Model Downloads</h2>
-      <p>The on-device AI model (Gemma 4) is hosted by Hugging Face and is downloaded from huggingface.co when you initiate the download from the Configure screen. The current model download is approximately 2.6 GB. The download only transfers the model file; your personal data, running plans, and workout information are not transmitted. You can manage or delete downloaded models at any time from the Configure screen.</p>
+      <p>A ready Apple model can enable Ember Intelligence automatically during onboarding. You can turn Ember Intelligence off in Configure. Apple&#x27;s built-in model is managed by the operating system; removing EmberRun&#x27;s optional downloaded model does not remove Apple&#x27;s model.</p>
 
-      <h2>Apple Health Integration</h2>
-      <p>EmberRun integrates with Apple Health only when you choose to connect it. With your permission, the app reads workout and health metrics listed above to display insights, update pacing guidance, and link completed runs to your training schedule. Separately, if you choose to save or schedule a planned workout to Apple workout services, EmberRun requests the write access needed for that export at that time. EmberRun does not write your completed workout history or health metrics into Apple Health, and it does not upload Apple Health data to EmberRun-controlled servers. You can manage or revoke these permissions at any time in the system Settings app under Health &gt; Apps &gt; EmberRun.</p>
+      <h2>Optional Model Downloads</h2>
 
-      <h2>Third-Party Services</h2>
-      <ul>
-        <li><strong>Apple Inc.</strong> — for Apple Health data access and for workout export or scheduling when you choose to save a planned workout to Apple workout services.</li>
-        <li><strong>Hugging Face, Inc.</strong> — for downloading the on-device AI model from huggingface.co. Only the model file is transferred; no personal data is shared.</li>
-      </ul>
-      <p>We do not sell personal information and we do not share your data for third-party advertising.</p>
+      <p>If you request the optional Gemma model during onboarding or in Configure, EmberRun downloads approximately 2.6 GB from Hugging Face (huggingface.co) and its download delivery hosts. The app does not attach your profile, running plans, Health records, or generation prompts to these requests. The request still exposes ordinary network information, including your IP address, the requested file URL, request time, and HTTP/client metadata. Hosts may log or retain this information under their own policies; a file download is not a claim that no information reaches its host.</p>
 
-      <h2>Your Choices and Controls</h2>
-      <p>You can avoid AI-related network requests by not downloading the AI model and not using the AI plan feature. You can delete downloaded models from the Configure screen. You can delete locally stored plans from the Configure screen. You can choose not to connect Apple Health, and you can separately decline workout export permissions if you do not want EmberRun to create workouts in Apple services. You can manage Apple Health and workout permissions in the system Settings app. You can also remove the app to delete app-contained local data from your device, subject to iOS system behavior.</p>
+      <p>You can skip the download, cancel or manage it, and remove installed models in Configure. Removing a model or resetting EmberRun does not delete download-host logs. See the <a href="https://huggingface.co/privacy">Hugging Face privacy policy</a> for its handling, retention, and privacy contact.</p>
 
-      <h2>Children's Privacy</h2>
-      <p>EmberRun is not directed to children under 13, and we do not knowingly design the service to collect personal information from children. If you believe a child has provided personal information through the app, please contact the developer using the support link below.</p>
+      <h2>Sharing and Other Services</h2>
 
-      <h2>Contact</h2>
-      <p>For privacy questions, data inquiries, or support, contact the EmberRun developer by <a href="https://github.com/wissamnd/EmberRunLegal/issues/new">opening a support request</a>. Do not include health information or other sensitive personal data in a public request.</p>
+      <p>Copying workout text writes it to the system clipboard. Exporting or sharing a plan passes the selected content to the destination you choose. Copies outside EmberRun, including copies held by recipients, are outside the app&#x27;s deletion controls. Apple supplies iCloud, Health access, and workout services under its <a href="https://www.apple.com/legal/privacy/">privacy policy</a>. Opening support or privacy links also makes ordinary requests to the website host. Public GitHub support requests are visible to others; do not post sensitive profile or Health information there.</p>
+
+      <h2>Retention and Deletion</h2>
+
+      <p>App-held data is retained until you change/delete it or reset the app. Quitting an ongoing plan archives a summary; it is not erasure of that plan&#x27;s history. Deleting a synced record queues its deletion for iCloud reconciliation. Offline devices may retain cached copies until they reconnect and sync. Update all devices to the current app version for the current sync and deletion behavior.</p>
+
+      <p>Configure &gt; Reset All Data &amp; Settings removes local plans, archives, reusable workouts, cached recordings and fitness measurements, profile values, settings, local prompt history, download consent/records, model files, and temporary plan exports. Health import stays paused until you explicitly reconnect or sync. Reset also queues deletion of the app&#x27;s plan records in the associated iCloud account and resets theme/unit preferences. Offline or failed cloud deletion remains pending and retries; local reset success does not confirm cloud deletion. Configure shows pending status and Retry Sync. A reset without an associated account requires explicit account association before cloud deletion can finish.</p>
+
+      <p>Cloud deletion replaces plan payloads with deletion markers. Record identifiers, revisions, device roles, and reset metadata remain to prevent old offline copies from restoring deleted plans. These markers and reset controls have no automatic expiry in the app. Apple controls its infrastructure retention and backups; EmberRun cannot promise immediate erasure of all provider copies. Theme/unit defaults and reset timestamps may remain in iCloud preference storage.</p>
+
+      <p>Reset does not delete Apple Health records or revoke Health permissions. Apple Fitness schedules remain unless you select the option to remove incomplete schedules for the current plan; completed workouts and unrelated schedules remain. If cleanup fails, remove remaining schedules in Apple&#x27;s apps. Manage Health permissions/data and Apple/iCloud storage or backups using the relevant system settings. Removing EmberRun alone does not delete its iCloud records, system backups, exported/shared copies, or provider request logs.</p>
+
+      <h2>Your Controls</h2>
+
+      <p>You can edit your profile in the app, decline or revoke Health access in Apple&#x27;s settings, turn Ember Intelligence off, skip/remove optional model downloads, delete plans or reset app data, and manage iCloud access/storage in Apple&#x27;s settings. Declining Health or intelligence does not prevent using bundled plans or the manual plan builder. Revoking a permission stops future authorized access but does not by itself erase cached or previously synced data.</p>
+
+      <h2>Children&#x27;s Privacy</h2>
+
+      <p>EmberRun is not directed to children under 13. If you believe a child has provided personal information through the app, contact the developer using the support route below.</p>
+
+      <h2>Contact and Updates</h2>
+
+      <p>For private support, privacy questions, or data inquiries, email <a href="mailto:wissam62500@gmail.com">wissam62500@gmail.com</a>. You can also visit <a href="https://wissamnd.github.io/EmberRunLegal/">EmberRun Support</a> or <a href="https://github.com/wissamnd/EmberRunLegal/issues/new">open a public support request on GitHub</a>. GitHub requests are public and require a GitHub account; do not include health information or sensitive personal details. Use email for private inquiries and include only the information needed to explain your request. Third-party retention/deletion requests must also be addressed to the relevant provider. We will update this policy when the app&#x27;s data handling changes; the date above identifies this version.</p>
     </article>
 
     <footer>
