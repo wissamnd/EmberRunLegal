@@ -19,13 +19,11 @@
     <article class="policy">
       <h1>Privacy Policy</h1>
 
-      <p class="updated">Last updated: November 1, 2026</p>
-
-      <p>This policy describes EmberRun 1.1 for iPhone and iPad.</p>
+      <p class="updated">Last updated: November 23, 2026</p>
 
       <h2>Overview</h2>
 
-      <p>EmberRun requires no EmberRun account and has no advertising or tracking SDKs. We do not sell your personal information or operate an EmberRun server for your plans or health records. Generation runs on your device. Some information leaves your device through automatic private iCloud sync, optional model downloads, Apple workout exports, or sharing you initiate, as explained below.</p>
+      <p>EmberRun requires no EmberRun account and has no advertising or tracking SDKs. We do not sell your personal information or operate an EmberRun server for your plans or health records. Generation runs on your device. Some information leaves your device through automatic private iCloud sync, optional COROS connections, model downloads, Apple workout exports, or sharing you initiate, as explained below.</p>
 
       <h2>Profile and Local Data</h2>
 
@@ -41,7 +39,7 @@
 
       <h2>Automatic Private iCloud Sync</h2>
 
-      <p>When iCloud is available, EmberRun automatically syncs through your private iCloud account on launch/foreground, after relevant edits, and periodically while active. There is no in-app sync toggle. You can manage EmberRun&#x27;s iCloud access in your device&#x27;s Apple Account/iCloud settings. Disabling access or signing out does not delete existing cloud records. After an account change, plan sync pauses until you choose to use the current account; pending reset deletion remains associated with its original account.</p>
+      <p>iCloud sync is on by default. When iCloud is available, EmberRun syncs through your private iCloud account when the app opens or returns to the foreground, after relevant edits, and periodically while active. To pause plan and preference sync on this device, turn off <strong>Sync with iCloud</strong> in <strong>Configure → Connections → iCloud</strong>. Local data remains available and existing cloud records are retained. You can manage iCloud account access in your device&#x27;s Apple Account settings. After an account change, plan sync pauses until you choose to use the current account; pending reset deletion remains associated with its original account.</p>
 
       <p>The app syncs these records:</p>
 
@@ -49,12 +47,20 @@
 <li><strong>Active running plans:</strong> plan identifiers, titles/descriptions, creation/update dates, start/end dates, target distance/time, and weekly scheduled workouts, including session identifiers, names, dates, planned/skipped status, types, effort, instructions, warmups, blocks, recoveries, cooldowns, and training pace/duration/distance targets.</li>
 <li><strong>Custom plans:</strong> identifiers, titles/descriptions, start dates, draft/state, goals, weeks, workouts, weekly focuses, training phases, and creation/update dates.</li>
 <li><strong>Reusable workout library:</strong> saved workout definitions and identifiers, creation/update dates, and last-used dates.</li>
-<li><strong>Archived plan summaries:</strong> original/archived plan identifiers, titles/descriptions, dates, target distance/time, planned workout/week totals, archive dates, and linked Health workout identifiers keyed by planned-session identifier.</li>
-<li><strong>Linked recordings:</strong> the selected Apple Health workout UUID within a dated planned session, or its archive reference. This reveals the association with a completed workout; it is not anonymous. Completion is derived from these identifiers. A separate completion Boolean or archived completed-workout count is not uploaded. Legacy archive counts stay local.</li>
-<li><strong>Sync controls:</strong> record keys, revisions, device role (iPhone/iPad), reset epochs, and deletion markers needed for reconciliation. Theme and unit preferences sync separately through Apple&#x27;s iCloud key-value storage, with update/reset timestamps.</li>
+<li><strong>Archived plan summaries:</strong> original/archived plan identifiers, titles/descriptions, dates, target distance/time, planned workout/week totals, archive dates, and linked recording references keyed by planned-session identifier.</li>
+<li><strong>Linked recordings:</strong> the selected recording&#x27;s EmberRun identifier, provider (Apple Health or COROS), opaque activity identifier, provider account reference and COROS sport code, associated with the relevant plan, archive and planned session. These associations reveal completion and are linked to your account. A receiving device can show completion before activity details are available. A separate completed-workout count is not uploaded; legacy archive counts stay local.</li>
+<li><strong>Sync controls:</strong> record keys, whether a selection was manual, random mutation and installation identifiers, revision counters, device role (iPhone/iPad), concurrent selections, reset epochs, and deletion markers needed to reconcile offline changes. Theme and unit preferences sync separately through Apple&#x27;s iCloud key-value storage, with update/reset timestamps.</li>
 </ul>
 
-      <p>The app does not sync the entire completed-workout store, local matching metadata, route/heart-rate samples, workout analysis, profile records, MAS/fitness measurement history, AI enablement/consent settings, download records, or model files through this mechanism. A generated plan you save syncs as plan content. Historical cloud payloads are normalized during successful sync by updated clients; this is not an assurance that every older device or cloud copy has already been updated.</p>
+      <p>The app does not sync the entire completed-workout store, local matching metadata, route/heart-rate samples, workout analysis, profile records, MAS/fitness measurement history, AI enablement/consent settings, download records, or model files through this mechanism. A generated plan you save syncs as plan content. Historical cloud payloads are normalized during successful sync by updated clients; this is not an assurance that every older device or cloud copy has already been updated. Credentials, full recordings, activity measurements, routes and samples are excluded from completion sync.</p>
+
+      <h2>COROS Connection and Completion References</h2>
+
+      <p>When you choose Connect COROS, your browser signs in directly with COROS. EmberRun uses COROS&#x27;s regional OAuth and MCP services to validate your account and request recent outdoor running history, selected activity details, and bound watch display names. Requests include an access token and, when needed, date ranges or the selected activity identifier and sport code. COROS receives ordinary network information and handles these requests under its own policies. Apple Health access is optional for this connection. On iPhone, scheduling a workout or confirming plan scheduling sends the selected workout structure and planned date to the connected COROS account. EmberRun also queries calendar dates to verify scheduling. Scheduling receipts stay on the device and are excluded from backups. Manage calendar entries in the COROS app.</p>
+
+      <p>Access and refresh tokens and the local connection identity are held in a device-only Keychain item; they do not sync or migrate in device backups. Imported summaries and details, full activity references, and the import checkpoint are stored locally and may be included in system backups. Selected completion references also sync as described above. Disconnecting removes the local credentials and stops access while preserving imported history. Recording review choices stay on this device and may be included in system backups. Reset All Data &amp; Settings also clears local COROS history, checkpoints, recording choices, and any local scheduling receipts. Disconnecting or resetting does not delete your COROS account or COROS&#x27;s copies of activities, or claim to revoke provider authorization; manage those in COROS.</p>
+
+      <p>COROS completion references sync through your private iCloud account so your other devices can show the completed state and selected source without a downloaded recording or COROS connection. COROS sport codes are included in completion sync so a receiving device can fetch the exact activity after connecting the matching COROS account. Older references without a sport code show completion until the original device supplies the complete reference. Concurrent references can remain until resolved. Unlinking removes defeated activity references; deletion and reset clear reference payloads after successful reconciliation. Reconciliation and deletion controls have no automatic expiry. Offline copies, system backups and Apple&#x27;s infrastructure retention may outlast app deletion or reset.</p>
 
       <h2>On-Device Intelligence</h2>
 
@@ -76,15 +82,15 @@
 
       <p>App-held data is retained until you change/delete it or reset the app. Quitting an ongoing plan archives a summary; it is not erasure of that plan&#x27;s history. Deleting a synced record queues its deletion for iCloud reconciliation. Offline devices may retain cached copies until they reconnect and sync. Update all devices to the current app version for the current sync and deletion behavior.</p>
 
-      <p>Configure &gt; Reset All Data &amp; Settings removes local plans, archives, reusable workouts, cached recordings and fitness measurements, profile values, settings, local prompt history, download consent/records, model files, and temporary plan exports. Health import stays paused until you explicitly reconnect or sync. Reset also queues deletion of the app&#x27;s plan records in the associated iCloud account and resets theme/unit preferences. Offline or failed cloud deletion remains pending and retries; local reset success does not confirm cloud deletion. Configure shows pending status and Retry Sync. A reset without an associated account requires explicit account association before cloud deletion can finish.</p>
+      <p>Configure &gt; Reset All Data &amp; Settings removes local plans, archives, reusable workouts, cached recordings and fitness measurements, profile values, settings, local prompt history, download consent/records, model files, and temporary plan exports. Health import stays paused until you explicitly reconnect or sync. Reset also queues deletion of the app&#x27;s plan and completion-reference records in the associated iCloud account and resets theme/unit preferences. Cloud deletion remains pending while iCloud sync is off or unavailable. See pending deletion status in <strong>Configure → Connections → iCloud</strong>. If sync is off, turn it on to finish deletion. A reset without an associated account requires explicit account association before cloud deletion can finish.</p>
 
-      <p>Cloud deletion replaces plan payloads with deletion markers. Record identifiers, revisions, device roles, and reset metadata remain to prevent old offline copies from restoring deleted plans. These markers and reset controls have no automatic expiry in the app. Apple controls its infrastructure retention and backups; EmberRun cannot promise immediate erasure of all provider copies. Theme/unit defaults and reset timestamps may remain in iCloud preference storage.</p>
+      <p>Cloud deletion replaces plan and completion-reference payloads with deletion markers. Record identifiers, revisions, device roles, and reset metadata remain to prevent old offline copies from restoring deleted plans. These markers and reset controls have no automatic expiry in the app. Apple controls its infrastructure retention and backups; EmberRun cannot promise immediate erasure of all provider copies. Theme/unit defaults and reset timestamps may remain in iCloud preference storage.</p>
 
       <p>Reset does not delete Apple Health records or revoke Health permissions. Apple Fitness schedules remain unless you select the option to remove incomplete schedules for the current plan; completed workouts and unrelated schedules remain. If cleanup fails, remove remaining schedules in Apple&#x27;s apps. Manage Health permissions/data and Apple/iCloud storage or backups using the relevant system settings. Removing EmberRun alone does not delete its iCloud records, system backups, exported/shared copies, or provider request logs.</p>
 
       <h2>Your Controls</h2>
 
-      <p>You can edit your profile in the app, decline or revoke Health access in Apple&#x27;s settings, turn Ember Intelligence off, skip/remove optional model downloads, delete plans or reset app data, and manage iCloud access/storage in Apple&#x27;s settings. Declining Health or intelligence does not prevent using bundled plans or the manual plan builder. Revoking a permission stops future authorized access but does not by itself erase cached or previously synced data.</p>
+      <p>You can edit your profile in the app, decline or revoke Health access in Apple&#x27;s settings, turn Ember Intelligence off, skip/remove optional model downloads, delete plans or reset app data, pause iCloud sync in EmberRun, and manage iCloud account access and storage in Apple&#x27;s settings. Declining Health or intelligence does not prevent using bundled plans or the manual plan builder. Revoking a permission stops future authorized access but does not by itself erase cached or previously synced data.</p>
 
       <h2>Children&#x27;s Privacy</h2>
 
